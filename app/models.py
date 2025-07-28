@@ -1,10 +1,29 @@
 from app import db
 
-class Usuario(db.Model):
+class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(20), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(60), nullable=False)
 
     def __repr__(self):
-        return f"<Usuario {self.username}>"
+        return f"<User {self.username}>"
+
+class Player(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    position = db.Column(db.String(50), nullable=True)
+    age = db.Column(db.Integer, nullable=True)
+
+    # En el futuro: equipo_id = db.Column(db.Integer, db.ForeignKey('equipo.id'))
+
+    def __repr__(self):
+        return f"<Player {self.name}>"
+
+class Team(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    city = db.Column(db.String(100), nullable=True)
+    
+    def __repr__(self):
+        return f"<Team {self.name}>"

@@ -1,10 +1,11 @@
 from app import create_app, db
-from app.models import Usuario  # 👈 IMPORTANTE: esto fuerza a que SQLAlchemy lo registre
+from app.models import Team, Player  # Import models to register them with SQLAlchemy
 
-# Crear la app y el contexto
+# Create the Flask app
 app = create_app()
 
-# Ejecutar dentro del contexto de Flask para acceder a la config
+# Run within the Flask application context
 with app.app_context():
-    db.create_all()  # Crea todas las tablas definidas en models.py
-    print("✔ Base de datos creada correctamente.")
+    db.drop_all()  # Drop all tables in the database
+    db.create_all()  # Create all tables defined in models.py
+    print("📦 Database recreated from scratch.")

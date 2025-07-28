@@ -1,37 +1,45 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Mi App</title>
+  <title>My App</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
+<!-- Navigation bar -->
 <nav class="navbar">
-  <a href="{{ url_for('main.home') }}">Inicio</a>
+  <a class="btn" href="{{ url_for('main.home') }}">🏠 Home</a>
+  <a class="btn" href="{{ url_for('main.view_players') }}">👥 Players</a>
+  <a class="btn" href="{{ url_for('main.view_teams') }}">🏟️ Teams</a>
 
-  {% if usuario_actual %}
-    <span>Hola, {{ usuario_actual.username }} 👋</span>
-    <a href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
-  {% else %}
-    <a href="{{ url_for('auth.login') }}">Login</a>
-    <a href="{{ url_for('auth.register') }}">Registro</a>
-  {% endif %}
+  <!-- Right side: Auth info -->
+  <span class="navbar-right">
+    {% if current_user.is_authenticated %}
+      👋 Hello, {{ current_user.username }} |
+      <a href="{{ url_for('auth.logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Login</a>
+      <a href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+  </span>
 </nav>
 
-  {% with messages = get_flashed_messages() %}
-    {% if messages %}
-      <ul class="flashes">
-        {% for msg in messages %}
-          <li>{{ msg }}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-  {% endwith %}
+<!-- Flash messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for msg in messages %}
+        <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
 
-  <div class="content">
-    {% block content %}{% endblock %}
-  </div>
+<!-- Main content block -->
+<div class="content">
+  {% block content %}{% endblock %}
+</div>
 
 </body>
 </html>
