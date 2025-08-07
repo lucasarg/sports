@@ -21,6 +21,7 @@ This is a modular Flask web application implementing a basic user authentication
 
 ---
 
+
 ## 📁 Project Structure
 
 ```plaintext
